@@ -1,0 +1,27 @@
+CREATE DATABASE IF NOT EXISTS overflow_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE overflow_db;
+
+CREATE TABLE `leave_requests` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `employee_name` varchar(255) NOT NULL,
+  `branch` varchar(255) DEFAULT NULL,
+  `start_date` date NOT NULL,
+  `end_date` date NOT NULL,
+  `total_days` int(11) NOT NULL,
+  `reason` text DEFAULT NULL,
+  `status` enum('Pending_Manager','Pending_HR','Approved','Rejected') DEFAULT 'Pending_Manager',
+  
+  -- ផ្នែកសម្រេចរបស់ Manager
+  `manager_decision` varchar(50) DEFAULT NULL,
+  `manager_remark` text DEFAULT NULL,
+  `manager_decided_at` datetime DEFAULT NULL,
+  
+  -- ផ្នែកសម្រេចចុងក្រោយ (HR)
+  `final_decision` varchar(50) DEFAULT NULL,
+  `final_remark` text DEFAULT NULL,
+  `final_decided_at` datetime DEFAULT NULL,
+  
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
